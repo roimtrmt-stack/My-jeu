@@ -1,0 +1,20 @@
+{
+  "pack": {
+    "pack_format": 107.1,
+    "supported_formats": [
+      1,
+      107.1
+    ],
+    "min_format": 1,
+    "max_format": 107.1,
+    "description": [
+      {
+        "text": "BlackHole + Sun-Moon"
+      },
+      {
+        "text": "\nby hamdan1234_1",
+        "color": "light_purple"
+      }
+    ]
+  }
+}

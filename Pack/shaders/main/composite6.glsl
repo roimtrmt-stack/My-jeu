@@ -1,0 +1,83 @@
+/*
+================================ /// Super Duper Vanilla v1.3.9.h /// ================================
+
+    Developed by Eldeston, presented by FlameRender (C) Studios.
+
+    Copyright (C) 2025 Eldeston | FlameRender (C) Studios License
+
+
+    By downloading this content you have agreed to the license and its terms of use.
+
+================================ /// Super Duper Vanilla v1.3.9.h /// ================================
+*/
+
+/// Buffer features: Motion blur
+
+/// -------------------------------- /// Vertex Shader /// -------------------------------- ///
+
+#ifdef VERTEX
+    #ifdef MOTION_BLUR
+        noperspective out vec2 texCoord;
+    #endif
+
+    void main(){
+        #ifdef MOTION_BLUR
+            // Get buffer texture coordinates
+            texCoord = gl_MultiTexCoord0.xy;
+        #endif
+
+        gl_Position = vec4(gl_Vertex.xy * 2.0 - 1.0, 0, 1);
+    }
+#endif
+
+/// -------------------------------- /// Fragment Shader /// -------------------------------- ///
+
+#ifdef FRAGMENT
+    /* RENDERTARGETS: 0 */
+    layout(location = 0) out vec3 sceneColOut; // colortex0
+
+    uniform sampler2D colortex0;
+
+    #ifdef MOTION_BLUR
+        noperspective in vec2 texCoord;
+
+        uniform float viewWidth;
+        uniform float viewHeight;
+
+        uniform vec3 camPosDelta;
+
+        uniform mat4 gbufferModelViewInverse;
+        uniform mat4 gbufferPreviousModelView;
+
+        uniform mat4 gbufferProjectionInverse;
+        uniform mat4 gbufferPreviousProjection;
+
+        uniform sampler2D depthtex0;
+
+        #include "/lib/utility/projectionFunctions.glsl"
+        #include "/lib/utility/prevProjectionFunctions.glsl"
+
+        #include "/lib/utility/noiseFunctions.glsl"
+
+        #include "/lib/post/motionBlur.glsl"
+    #endif
+
+    void main(){
+        // Screen texel coordinates
+        ivec2 screenTexelCoord = ivec2(gl_FragCoord.xy);
+
+        // Get scene color
+        sceneColOut = texelFetch(colortex0, screenTexelCoord, 0).rgb;
+
+        #ifdef MOTION_BLUR
+            // Declare and get positions
+            float depth = getDepth(depthtex0, screenTexelCoord, 0);
+
+            // Return immediately if player hand
+            if(depth <= 0.56) return;
+
+            // Apply motion blur
+            sceneColOut = motionBlur(sceneColOut, depth);
+        #endif
+    }
+#endif
