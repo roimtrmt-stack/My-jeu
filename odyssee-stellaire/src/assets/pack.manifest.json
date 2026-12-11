@@ -1,0 +1,99 @@
+{
+  "ships": {
+    "player": {
+      "path": "packs/ships/Spaceship_RaeTheRedPanda.gltf",
+      "length": 15,
+      "forward": "-z",
+      "groundOffset": 1.4
+    },
+    "alt": {
+      "path": "packs/ships/Spaceship_FinnTheFrog.gltf",
+      "length": 12,
+      "forward": "-z"
+    }
+  },
+  "stations": {
+    "orbital": {
+      "path": "packs/station/InternationalSpaceStation.obj",
+      "length": 420
+    }
+  },
+  "anomalies": {
+    "shell": {
+      "path": "packs/anomaly/BlackHole.obj",
+      "length": 5200
+    }
+  },
+  "skyboxes": {
+    "space": "packs/skyboxes/skybox-space.png",
+    "nebula": "packs/skyboxes/skybox-space-nebula.png",
+    "galaxy": "packs/skyboxes/skybox-space-galaxy.png",
+    "band": "packs/skyboxes/skybox-space-band.png",
+    "dark": "packs/skyboxes/skybox-space-dark.png"
+  },
+  "biomes": {
+    "lush": {
+      "trees": [
+        "packs/flora/CommonTree_1.gltf",
+        "packs/flora/CommonTree_2.gltf",
+        "packs/flora/CommonTree_3.gltf",
+        "packs/flora/TwistedTree_1.gltf",
+        "packs/flora/MapleTree_1.gltf",
+        "packs/flora/Pine_1.gltf"
+      ],
+      "plants": [
+        "packs/flora/Bush_Common_Flowers.gltf",
+        "packs/flora/Bush_Large.gltf",
+        "packs/flora/Fern_1.gltf",
+        "packs/flora/Flower_1_Clump.gltf",
+        "packs/flora/Grass_Common_Tall.gltf"
+      ],
+      "rocks": ["packs/flora/Rock_Medium_1.gltf", "packs/flora/Rock_Medium_2.gltf"]
+    },
+    "desert": {
+      "trees": ["packs/flora/DeadTree_1.gltf", "packs/flora/DeadTree_3.gltf"],
+      "plants": ["packs/flora/Plant_1.gltf", "packs/flora/Bush_Small_Flowers.gltf"],
+      "rocks": ["packs/alien/Rock_Large_2.gltf", "packs/flora/Rock_Medium_3.gltf"]
+    },
+    "cryo": {
+      "trees": ["packs/alien/Tree_Spikes_1.gltf", "packs/flora/Pine_2.gltf"],
+      "plants": ["packs/alien/Plant_2.gltf", "packs/flora/Plant_1_Big.gltf"],
+      "rocks": ["packs/alien/Rock_Large_1.gltf", "packs/flora/Rock_Medium_1.gltf"]
+    },
+    "toxic": {
+      "trees": ["packs/flora/Mushroom_Common.gltf", "packs/alien/Tree_Blob_1.gltf"],
+      "plants": ["packs/alien/Plant_3.gltf", "packs/flora/Bush_Common.gltf", "packs/flora/Fern_1.gltf"],
+      "rocks": ["packs/flora/Rock_Medium_2.gltf", "packs/alien/Rock_Large_3.gltf"]
+    },
+    "volcanic": {
+      "trees": ["packs/alien/Tree_Lava_1.gltf", "packs/alien/Tree_Lava_2.gltf"],
+      "plants": ["packs/alien/Plant_2.gltf", "packs/flora/DeadTree_3.gltf"],
+      "rocks": ["packs/alien/Rock_Large_1.gltf", "packs/alien/Rock_Large_3.gltf"]
+    },
+    "ocean": {
+      "trees": ["packs/flora/BirchTree_1.gltf", "packs/flora/TwistedTree_2.gltf"],
+      "plants": ["packs/flora/Fern_1.gltf", "packs/flora/Grass_Wispy_Tall.gltf", "packs/flora/Flower_4_Clump.gltf"],
+      "rocks": ["packs/flora/Rock_Medium_3.gltf", "packs/alien/Rock_Large_2.gltf"]
+    },
+    "crystal": {
+      "trees": ["packs/alien/Tree_Light_1.gltf", "packs/alien/Tree_Light_2.gltf", "packs/alien/Tree_Spiral_1.gltf", "packs/alien/Tree_Swirl_1.gltf"],
+      "plants": ["packs/alien/Tree_Floating_1.gltf", "packs/alien/Plant_3.gltf"],
+      "rocks": ["packs/alien/Rock_Large_1.gltf", "packs/flora/Rock_Medium_2.gltf"]
+    },
+    "dead": {
+      "trees": ["packs/flora/DeadTree_1.gltf", "packs/flora/DeadTree_3.gltf"],
+      "plants": ["packs/flora/Pebble_Round_2.gltf"],
+      "rocks": ["packs/alien/Rock_Large_3.gltf", "packs/flora/Rock_Medium_1.gltf"]
+    },
+    "anomaly": {
+      "trees": ["packs/alien/Tree_Spikes_1.gltf", "packs/alien/Tree_Spikes_2.gltf", "packs/alien/Tree_Spiral_1.gltf", "packs/alien/Tree_Swirl_1.gltf", "packs/alien/Tree_Blob_1.gltf"],
+      "plants": ["packs/alien/Tree_Floating_1.gltf", "packs/alien/Plant_2.gltf"],
+      "rocks": ["packs/alien/Rock_Large_1.gltf", "packs/alien/Rock_Large_3.gltf"]
+    }
+  },
+  "missing": {
+    "audio": "Aucun fichier audio dans les packs : sons et musiques générés par synthèse WebAudio.",
+    "crystals": "Pas de modèle de cristal isolé : formations cristallines construites avec les arbres lumineux du pack.",
+    "creatures": "Pas de créatures dans les packs : oiseaux et insectes procéduraux temporaires."
+  }
+}

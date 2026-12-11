@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Odyssée Stellaire</title>
+    <meta name="description" content="Jeu d'exploration spatiale procédurale dans le navigateur." />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <!-- HUD -->
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <div class="hud-left">
+            <div class="hud-planet"><span class="label">LIEU</span><span id="hud-place">—</span></div>
+            <div class="hud-sub" id="hud-sub">—</div>
+          </div>
+          <div class="hud-center">
+            <div id="hud-objective"></div>
+          </div>
+          <div class="hud-right">
+            <div class="hud-stat"><span class="label">VITESSE</span><span id="hud-speed">0</span><span class="unit">u/s</span></div>
+            <div class="hud-stat"><span class="label">ALTITUDE</span><span id="hud-alt">0</span><span class="unit">u</span></div>
+            <div class="hud-stat"><span class="label">INTÉGRITÉ</span><span id="hud-shield">100</span><span class="unit">%</span></div>
+          </div>
+        </div>
+
+        <div id="hud-reticle" class="hud-reticle"><span id="hud-stick-dot" class="hud-stick-dot"></span></div>
+        <div id="hud-target" class="hidden">
+          <div class="target-ring"></div>
+          <div class="target-info"><span id="target-name"></span><span id="target-dist"></span></div>
+        </div>
+
+        <div id="hud-compass" class="hidden">
+          <div class="compass-arrow" id="compass-arrow">▲</div>
+          <div class="compass-label">VAISSEAU <span id="compass-dist">0</span></div>
+        </div>
+
+        <div id="hud-prompt" class="hidden">
+          <span class="key">F</span><span id="prompt-text">Atterrir</span>
+        </div>
+        <div id="hud-invalid" class="hidden"></div>
+
+        <div class="hud-bottom">
+          <div id="hud-inventory" class="hud-inv"></div>
+          <div class="hud-hints">
+            <span><b>F</b> Scanner</span><span><b>E</b> Récolter / Embarquer</span><span><b>M</b> Carte</span><span><b>I</b> Inventaire</span><span><b>Échap</b> Pause</span>
+          </div>
+        </div>
+
+        <div id="hud-notifications"></div>
+        <div id="scan-panel" class="hidden"></div>
+        <div id="hud-interference" class="hidden"></div>
+        <div id="entry-overlay"></div>
+        <div id="frost-overlay"></div>
+        <div id="damage-overlay"></div>
+      </div>
+
+      <!-- Title screen -->
+      <div id="menu" class="screen">
+        <div class="menu-grid"></div>
+        <div class="menu-content">
+          <div class="logo-mark"></div>
+          <h1>ODYSSÉE<span>STELLAIRE</span></h1>
+          <p class="tagline">Explorez des mondes qui n'existent pas encore.</p>
+          <div class="menu-buttons">
+            <button id="btn-new">Nouvelle expédition</button>
+            <button id="btn-continue">Continuer</button>
+            <button id="btn-options">Options</button>
+          </div>
+          <div class="menu-foot">Un jeu d'exploration procédurale · Three.js</div>
+        </div>
+        <div class="menu-version" id="menu-version">v1.0</div>
+      </div>
+
+      <!-- Loading -->
+      <div id="loading" class="screen hidden">
+        <div class="loading-inner">
+          <div class="loading-title" id="loading-title">CALIBRAGE DES SYSTÈMES</div>
+          <div class="loading-bar"><div class="loading-fill" id="loading-fill"></div></div>
+          <div class="loading-step" id="loading-step">Initialisation…</div>
+        </div>
+      </div>
+
+      <!-- Pause -->
+      <div id="pause" class="screen hidden">
+        <div class="panel">
+          <h2>Pause</h2>
+          <div class="menu-buttons">
+            <button id="btn-resume">Reprendre</button>
+            <button id="btn-save">Sauvegarder</button>
+            <button id="btn-options-pause">Options</button>
+            <button id="btn-quit">Quitter vers le menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Options -->
+      <div id="options" class="screen hidden">
+        <div class="panel wide">
+          <h2>Options graphiques</h2>
+          <div class="opt-row"><span>Qualité</span><div class="seg" id="opt-quality"><button data-q="low">Bas</button><button data-q="medium">Moyen</button><button data-q="high">Haut</button></div></div>
+          <div class="opt-row"><span>Champ de vision</span><input type="range" id="opt-fov" min="60" max="100" step="1" /><b id="opt-fov-val">80</b></div>
+          <div class="opt-row"><span>Volume</span><input type="range" id="opt-volume" min="0" max="100" step="1" /><b id="opt-volume-val">60</b></div>
+          <div class="opt-row"><span>Sensibilité souris</span><input type="range" id="opt-sens" min="20" max="150" step="1" /><b id="opt-sens-val">80</b></div>
+          <div class="opt-row"><span>Mode diagnostic</span><label class="switch"><input type="checkbox" id="opt-debug" /><i></i></label></div>
+          <div class="menu-buttons"><button id="btn-options-back">Retour</button></div>
+        </div>
+      </div>
+
+      <!-- Inventory / crafting -->
+      <div id="inventory" class="screen hidden">
+        <div class="panel wide">
+          <h2>Inventaire</h2>
+          <div class="inv-grid" id="inv-grid"></div>
+          <div class="craft-title">Fabrication</div>
+          <div class="craft-list" id="craft-list"></div>
+          <div class="menu-buttons"><button id="btn-inv-close">Fermer</button></div>
+        </div>
+      </div>
+
+      <!-- Galaxy map -->
+      <div id="galaxy" class="screen hidden">
+        <div class="galaxy-head">
+          <h2>Carte galactique</h2>
+          <div class="galaxy-search"><input id="galaxy-search" type="search" placeholder="Rechercher un système…" autocomplete="off" /></div>
+          <div class="galaxy-hint">Clic : sélection · Molette : zoom · Glisser : déplacer · Flèches : voisin</div>
+        </div>
+        <div class="galaxy-body">
+          <div class="galaxy-map-wrap">
+            <canvas id="galaxy-canvas"></canvas>
+            <div class="galaxy-scale"><span id="galaxy-zoom-label">x1.0</span></div>
+          </div>
+          <div class="galaxy-side">
+            <div class="side-label">Système</div>
+            <div id="galaxy-info"></div>
+            <div class="side-label">Planètes</div>
+            <div id="galaxy-planets" class="planet-cards"></div>
+            <div class="menu-buttons">
+              <button id="btn-warp" disabled>Lancer le saut</button>
+              <button id="btn-galaxy-close">Fermer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Station -->
+      <div id="station" class="screen hidden">
+        <div class="panel">
+          <h2 id="station-title">Station orbitale</h2>
+          <div class="station-grid" id="station-grid"></div>
+          <div class="menu-buttons"><button id="btn-station-leave">Quitter la station</button></div>
+        </div>
+      </div>
+
+      <!-- Death / respawn -->
+      <div id="dead" class="screen hidden">
+        <div class="panel">
+          <h2>Signal perdu</h2>
+          <p class="dead-text"><span id="dead-reason">Coque détruite</span>. Le système d'urgence vous ramène au vaisseau.</p>
+          <div class="menu-buttons"><button id="btn-respawn">Réapparaître</button></div>
+        </div>
+      </div>
+
+      <div id="death-fade"></div>
+      <div id="warp-flash"></div>
+
+      <div id="debug" class="hidden"></div>
+      <div id="boot-error" class="hidden"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

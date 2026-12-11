@@ -1,0 +1,38 @@
+# Dependencies and build output
+node_modules/
+dist/
+.vite/
+
+# Incomplete downloads (temporary browser files)
+*.crdownload
+*.part
+*.download
+
+# Logs and saves
+*.log
+saves/
+*.save
+*.sav
+save.json
+*.local
+
+# App and chat state, not project content
+.freebuff/
+.cloud-attachments/
+
+# Temp files
+tmp/
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor folders
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
